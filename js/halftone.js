@@ -5,7 +5,7 @@
 // the site that fades in as the hero scrolls away.
 //
 // On a wide hero the field also draws a picture for each phrase the subtitle types out: a
-// chip, a neural network, a humanoid, the Scouting fleur-de-lis. The picture is revealed in step with the
+// chip, a neural network and a humanoid. The picture is revealed in step with the
 // typing and dissolves as the phrase is deleted.
 (function () {
   const hosts = document.querySelectorAll('[data-halftone]');
@@ -53,7 +53,7 @@
     }
   }
 
-  // In phrase order: Computer Engineering, Machine Learning, Robotics, Eagle Scout.
+  // In phrase order: Computer Engineering, Machine Learning, Robotics.
   // w and h are the drawing's own units (square unless given); seed is where the drawing
   // starts; outlineFirst traces the edge before filling it in.
   const PICTURES = [
@@ -180,19 +180,6 @@
         line(g, [57, 1.8, 57, 95.4]); line(g, [55.7, 4.4, 57, 1.8, 58.3, 4.4]); line(g, [55.7, 92.8, 57, 95.4, 58.3, 92.8]);
         for (let y = 11.2; y < 93; y += 9.36) line(g, [56.1, y, 57.9, y]);
         g.restore();
-      },
-    },
-    { // the Scouting fleur-de-lis: a tall centre petal, side petals curling out and back over,
-      // a band across, and short stems below
-      seed: [50, 62], outlineFirst: true,
-      draw(g) {
-        g.beginPath(); g.moveTo(42.5, 62); g.bezierCurveTo(36, 44, 41, 20, 50, 3); g.bezierCurveTo(59, 20, 64, 44, 57.5, 62); g.closePath(); g.fill();
-        taper(g, [43, 59], [22, 58], [8, 42], [14, 28], 5.6, 4.2); taper(g, [14, 28], [19, 17], [31, 20], [29, 30], 4.2, 1.4);
-        taper(g, [57, 59], [78, 58], [92, 42], [86, 28], 5.6, 4.2); taper(g, [86, 28], [81, 17], [69, 20], [71, 30], 4.2, 1.4);
-        rr(g, 31, 57, 38, 9, 3); g.fill();
-        poly(g, [45, 66, 55, 66, 52.5, 83, 50, 87, 47.5, 83]);
-        taper(g, [44, 67], [37, 71], [30, 74], [24, 83], 3.6, 1.4); taper(g, [56, 67], [63, 71], [70, 74], [76, 83], 3.6, 1.4);
-        cut(g, 0.45, () => { g.lineWidth = 1.8; line(g, [50, 15, 50, 55]); });
       },
     },
   ];

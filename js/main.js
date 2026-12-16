@@ -3,7 +3,6 @@ const phrases = [
   'Computer Engineering @ GMU',
   'Machine Learning',
   'Robotics',
-  'Eagle Scout',
 ];
 
 let phraseIndex = 0;
