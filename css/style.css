@@ -7,6 +7,9 @@
   --text-1:        #56514b;
   --text-2:        #736d66;
   --accent:        #9a3412;
+  --pic-ink:       var(--text-0);
+  --pic-ink-accent: var(--accent);
+  --pic-ink-deep:  #5c1d0a;
   --accent-dim:    rgba(154, 52, 18, 0.06);
   --accent-border: rgba(154, 52, 18, 0.18);
   --border:        #e3e0dc;

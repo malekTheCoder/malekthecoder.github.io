@@ -13,8 +13,14 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  let accent = '';
-  const readColor = () => { accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#888'; };
+  let accent = '', picInk = '';
+  // The field is drawn in the accent; the pictures in --pic-ink, which is the text colour.
+  const readColor = () => {
+    const cs = getComputedStyle(root);
+    accent = cs.getPropertyValue('--accent').trim() || '#888';
+    const pick = new URLSearchParams(location.search).get('ink');
+    picInk = (pick ? cs.getPropertyValue('--pic-ink-' + pick) : cs.getPropertyValue('--pic-ink')).trim() || accent;
+  };
   readColor();
 
   const fields = [];
@@ -408,7 +414,7 @@
         ctx.globalAlpha = (0.1 + 0.55 * ((l + 1) / LEVELS)) * STRENGTH;
         ctx.stroke(path);
       });
-      ctx.fillStyle = accent;
+      ctx.fillStyle = picInk;
       picPaths.forEach((path, l) => {
         ctx.globalAlpha = 0.5 + 0.5 * ((l + 1) / LEVELS);
         ctx.fill(path);
