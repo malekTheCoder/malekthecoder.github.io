@@ -7,14 +7,30 @@
 %-------------------------------------------------------------------------------
 \input{preamble}
 \input{heading}
+% Tighter layout: section entries run the full line width.
+\renewcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.05in, label={}]}
+\renewcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\[-3pt]
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-2pt}
+}
+\vspace{-4pt}
 
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
       {George Mason University, Honors College}{Fairfax, VA}
-      {B.S. Computer Engineering}{Expected Graduation: May 2029}
+      {Bachelor of Science in Computer Engineering $|$ GPA: 3.79}{Expected Graduation: May 2029}
       \resumeItemListStart
-        \resumeItem{\textbf{Relevant Coursework (GMU and other institutions):} Object-Oriented Programming, Data Structures \& Algorithms, Introduction to Electrical \& Computer Engineering, Calculus 3, Physics 1 \& 2, Introduction to Engineering}
+        \resumeItem{\textbf{Relevant Coursework (GMU and other institutions):} Object-Oriented Programming, Data Structures \& Algorithms, Calculus 3, Physics 1 \& 2}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
