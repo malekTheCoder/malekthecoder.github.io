@@ -800,10 +800,14 @@ if (scrollCue) {
   const strokes = HAND.d.map(d => { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); hand.append(p); return p; });
   aside.append(hand);
   // crop the drawing to the writing itself once it is laid out, so the letters fill the height
-  requestAnimationFrame(() => { try { const b = hand.getBBox(), m = HAND.s; hand.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); } catch (e) {} });
+  // Measured only once the note is actually laid out: a hidden SVG measures 0 x 0, and cropping to
+  // that would blow a few strokes up to fill the whole section.
+  let cropped = false;
+  function crop() { if (cropped) return; try { const b = hand.getBBox(), m = HAND.s; if (!b.width) return; hand.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); cropped = true; } catch (e) {} }
+  requestAnimationFrame(crop);
   let written = false;
   function write() {
-    if (written) return; written = true;
+    if (written) return; written = true; crop();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !hand.animate) { hand.classList.add('is-written'); return; }
     const lens = strokes.map(p => p.getTotalLength());
     const speed = lens.reduce((a, b) => a + b, 0) / 1500;   // the whole phrase in about 1.5 s of pen time
@@ -823,7 +827,9 @@ if (scrollCue) {
   }
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(write, 250); } }, { threshold: 0.6 }).observe(aside);
   const toggle = el('button', 'll-toggle', { type: 'button' });
-  if (header) { header.classList.add('has-ll'); header.append(aside, toggle); }
+  // The plain timeline view is archived for now: everyone gets the list, with no switch. setMode and
+  // the toggle stay so it can come back.
+  if (header) { header.classList.add('has-ll'); header.append(aside); }
   function setMode(list, save) {
     wrap.hidden = !list; aside.hidden = !list;
     timeline.classList.toggle('is-list', list);
@@ -859,15 +865,5 @@ if (scrollCue) {
   });
   addEventListener('resize', () => { if (!wrap.hidden) go(at); });
   go(0);
-  // A choice the visitor made wins. Without one, the list is the default where there is room for
-  // it, and phones (or a narrow window) get the plain timeline, which just scrolls. Until they pick,
-  // the view follows the window across that line, so rotating a tablet or resizing a window works.
-  let saved = null; try { saved = localStorage.getItem('exp-view'); } catch (e) {}
-  const roomy = matchMedia('(min-width: 768px) and (min-height: 500px)');
-  if (saved) setMode(saved === 'list', false);
-  else {
-    setMode(roomy.matches, false);
-    const follow = () => { let s = null; try { s = localStorage.getItem('exp-view'); } catch (e) {} if (!s) setMode(roomy.matches, false); };
-    roomy.addEventListener ? roomy.addEventListener('change', follow) : roomy.addListener(follow);
-  }
+  setMode(true, false);
 })();

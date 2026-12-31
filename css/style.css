@@ -479,6 +479,18 @@ html.is-dark .nav.scrolled {
 .nav-link:hover, .nav-link.active { color: var(--text-0); }
 .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
+/* Between the phone menu and a full-width bar, the seven links used to keep their 2rem gaps and
+   slide under the name. The gaps tighten with the window, and where even that is not enough the
+   name steps aside and the photo alone stays. */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-left { flex-shrink: 0; }
+  .nav-links { gap: clamp(1rem, 3.4vw - 1.2rem, 2rem); }
+  .nav-context { display: none !important; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .nav-logo span { display: none; }
+}
+
 
 /* Theme dropdown */
 .theme-dropdown { position: relative; flex-shrink: 0; }
