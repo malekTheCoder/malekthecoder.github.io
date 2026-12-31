@@ -1,52 +1,60 @@
 {
   "1": [
     {
+      "href": "tel:+17038321915",
+      "label": "703-832-1915",
+      "left": 15.654,
+      "top": 4.47,
+      "width": 8.858,
+      "height": 1.635
+    },
+    {
       "href": "mailto:malekgswilam@gmail.com",
       "label": "malekgswilam@gmail.com",
-      "left": 25.599,
-      "top": 4.545,
-      "width": 17.211,
-      "height": 1.178
+      "left": 25.551,
+      "top": 4.47,
+      "width": 17.358,
+      "height": 1.635
     },
     {
       "href": "https://malekswilam.dev",
       "label": "malekswilam.dev",
-      "left": 44.009,
-      "top": 4.545,
-      "width": 11.329,
-      "height": 1.178
+      "left": 43.948,
+      "top": 4.47,
+      "width": 11.461,
+      "height": 1.635
     },
     {
       "href": "https://linkedin.com/in/malek-swilam",
       "label": "linkedin.com/in/malek-swilam",
-      "left": 56.536,
-      "top": 4.545,
-      "width": 20.153,
-      "height": 1.178
+      "left": 56.448,
+      "top": 4.47,
+      "width": 20.287,
+      "height": 1.635
     },
     {
       "href": "https://github.com/malekTheCoder",
       "label": "github.com/malekTheCoder",
-      "left": 77.778,
-      "top": 4.545,
-      "width": 18.736,
-      "height": 1.178
+      "left": 77.773,
+      "top": 4.47,
+      "width": 18.86,
+      "height": 1.635
     },
     {
       "href": "https://ocradar.com",
       "label": "ocradar.com",
-      "left": 87.582,
-      "top": 73.822,
-      "width": 8.932,
-      "height": 1.263
+      "left": 87.571,
+      "top": 73.468,
+      "width": 9.062,
+      "height": 1.962
     },
     {
       "href": "https://malekswilam.dev/projects/voice-robotics-agent/",
       "label": "malekswilam.dev/robot-agent",
-      "left": 75.272,
-      "top": 79.125,
-      "width": 21.351,
-      "height": 1.263
+      "left": 75.222,
+      "top": 78.759,
+      "width": 21.411,
+      "height": 2.015
     }
   ]
 }
