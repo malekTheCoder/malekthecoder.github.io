@@ -859,6 +859,15 @@ if (scrollCue) {
   });
   addEventListener('resize', () => { if (!wrap.hidden) go(at); });
   go(0);
+  // A choice the visitor made wins. Without one, the list is the default where there is room for
+  // it, and phones (or a narrow window) get the plain timeline, which just scrolls. Until they pick,
+  // the view follows the window across that line, so rotating a tablet or resizing a window works.
   let saved = null; try { saved = localStorage.getItem('exp-view'); } catch (e) {}
-  setMode(saved !== 'timeline', false);
+  const roomy = matchMedia('(min-width: 768px) and (min-height: 500px)');
+  if (saved) setMode(saved === 'list', false);
+  else {
+    setMode(roomy.matches, false);
+    const follow = () => { let s = null; try { s = localStorage.getItem('exp-view'); } catch (e) {} if (!s) setMode(roomy.matches, false); };
+    roomy.addEventListener ? roomy.addEventListener('change', follow) : roomy.addListener(follow);
+  }
 })();
