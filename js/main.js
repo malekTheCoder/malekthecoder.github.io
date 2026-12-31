@@ -827,8 +827,8 @@ if (scrollCue) {
   }
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(write, 250); } }, { threshold: 0.6 }).observe(aside);
   const toggle = el('button', 'll-toggle', { type: 'button' });
-  // The plain timeline view is archived for now: everyone gets the list, with no switch. setMode and
-  // the toggle stay so it can come back.
+  // The linked list view is archived for now: everyone gets the plain timeline, with no switch. The
+  // list, its note, setMode and the toggle stay built so it can come back.
   if (header) { header.classList.add('has-ll'); header.append(aside); }
   function setMode(list, save) {
     wrap.hidden = !list; aside.hidden = !list;
@@ -865,5 +865,5 @@ if (scrollCue) {
   });
   addEventListener('resize', () => { if (!wrap.hidden) go(at); });
   go(0);
-  setMode(true, false);
+  setMode(false, false);
 })();
